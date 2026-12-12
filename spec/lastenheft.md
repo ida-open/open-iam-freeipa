@@ -33,7 +33,7 @@ Hosts, Hostgruppen, Service-Principals, HBAC-Regeln und Dienstkatalog, Sudo-Rege
 Netzwerkgruppen sowie administrative Rollen, Privilegien und Permissions. Keine fachliche Zurückstellung.
 Die Implementierungsreihenfolge ist Entwicklungsplanung. Physisches Löschen ist nicht vorgesehen.
 
-Bezugsgrundlage: <https://github.com/pt9912/open-iam> (SPEC-450, SPEC-452, SPEC-363).
+Bezugsgrundlage: <https://github.com/ida-open/open-iam> (SPEC-450, SPEC-452, SPEC-363).
 
 ## 2. Stakeholder
 

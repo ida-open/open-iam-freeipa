@@ -13,7 +13,7 @@ Hinweis: Die repo-lokale Source Precedence in harness/README.md führt die Proje
 
 
 
-Geplante eigenständige Erweiterung für [Open IAM](https://github.com/pt9912/open-iam), die Benutzerkonten und direkte
+Geplante eigenständige Erweiterung für [Open IAM](https://github.com/ida-open/open-iam), die Benutzerkonten und direkte
 Gruppenmitgliedschaften sowie HBAC-Regeln, Sudo-Regeln, Hosts und Kerberos-Service-Principals in
 [FreeIPA](https://www.freeipa.org/) provisioniert. Die Bibliothek implementiert
 ProvisioningTarget; keine eigene Runtime.
