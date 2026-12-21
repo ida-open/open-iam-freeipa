@@ -1,45 +1,39 @@
 # Open IAM FreeIPA Adapter
 
-**Projektstatus:** Spezifikationsphase (Draft).
+**Sprache:** [English](README.md)
 
-<!--
-**Rolle:** Rang 6 der Source Precedence — verweist auf die kanonischen
-Quellen, dupliziert sie nicht. Regeln: Baseline-Regelwerk
-`modul-02-harness-bootstrap.md` §Ziel-Form: Projekt-README.
-Hinweis: Die repo-lokale Source Precedence in harness/README.md führt die Projekt-README auf Rang 7.
--->
+**Projektstatus:** Spezifikationsphase (Draft). Noch keine lauffähige Adapterimplementierung.
 
 ## Was ist Open IAM FreeIPA Adapter?
 
-
-
-Geplante eigenständige Erweiterung für [Open IAM](https://github.com/ida-open/open-iam), die Benutzerkonten und direkte
+Open IAM FreeIPA Adapter ist eine geplante, eigenständig veröffentlichbare Erweiterung für
+[Open IAM](https://github.com/ida-open/open-iam). Sie soll Benutzerkonten und direkte
 Gruppenmitgliedschaften sowie HBAC-Regeln, Sudo-Regeln, Hosts und Kerberos-Service-Principals in
-[FreeIPA](https://www.freeipa.org/) provisioniert. Die Bibliothek implementiert
-ProvisioningTarget; keine eigene Runtime.
+[FreeIPA](https://www.freeipa.org/) provisionieren. Die Bibliothek soll den öffentlichen Zielvertrag
+`ProvisioningTarget` implementieren, ohne eigene Runtime oder Datenbank und ohne Änderungen am Open-IAM-Kern.
 
 ## Was kann ich heute tun?
 
-<!--
-Regeln dieser Sektion: ehrlicher Ist-Stand — was **jetzt** läuft, nicht was
-geplant ist. Keine Erfolgsmeldung ohne lauffähigen Beleg.
--->
+- Die Entwürfe [Lastenheft](spec/lastenheft.md), [Spezifikation](spec/specification.md) und [Architektur](spec/architecture.md) prüfen.
+- Die vorhandenen Harness-Werkzeuge über das Root-Makefile aufrufen.
 
-Die Entwürfe [Lastenheft](spec/lastenheft.md), [Specification](spec/specification.md) und
-[Architecture](spec/architecture.md) prüfen. Eine lauffähige Implementierung, reale Testinstanz und veröffentlichte
-Artefakte sind noch nicht nachgewiesen.
+```bash
+make help
+make gates
+```
+
+Eine lauffähige Implementierung, eine reale FreeIPA-Testinstanz und veröffentlichte Artefakte sind noch nicht
+nachgewiesen.
 
 ## Warum Open IAM FreeIPA Adapter?
 
-
-
-FreeIPA verwaltet Linux-Konten, Hosts, Kerberos-Dienste und Zugriffsrichtlinien. Open IAM soll freigegebene Sollzustände
-automatisiert umsetzen und
-verifizieren. Eigenständige Releases entkoppeln den Connector vom Kern.
+FreeIPA verwaltet Linux-Konten, Hosts, Kerberos-Dienste und Zugriffsrichtlinien. Open IAM soll freigegebene
+Sollzustände automatisiert umsetzen und verifizieren. Eigenständige Releases entkoppeln den Connector vom Kern.
 
 ## Kerngedanke
 
-
+Open IAM bestimmt Sollzustand, Freigaben, Übernahme und Verifikation. Der Adapter soll ausschließlich die
+freigegebene Zielvorgabe umsetzen und den Istzustand zurückmelden.
 
 ```mermaid
 flowchart LR
@@ -49,21 +43,21 @@ flowchart LR
     A -->|Ergebnis| I
 ```
 
-Initialer fachlicher Lieferumfang: alle 15 Objektklassen — user, group, host, hostgroup, service,
-hbacrule, hbacsvc, hbacsvcgroup, sudorule, sudocmd, sudocmdgroup, netgroup, role, privilege und permission.
-Administrative Delegation ist gleichrangiger Bestandteil des Provisionings.
-Freigabe erst nach Nachweis der Port-Kompatibilität, Schutzgrenzen und effektiven Rechte aller Klassen.
-Kein physisches Löschen, keine Passwortvergabe, kein Host-Enrolment und keine Keytab-Ausgabe.
+Der initiale fachliche Lieferumfang umfasst alle 15 Objektklassen: `user`, `group`, `host`, `hostgroup`, `service`,
+`hbacrule`, `hbacsvc`, `hbacsvcgroup`, `sudorule`, `sudocmd`, `sudocmdgroup`, `netgroup`, `role`, `privilege` und
+`permission`. Administrative Delegation ist gleichrangiger Bestandteil des Provisionings. Eine Freigabe ist erst
+nach Nachweis der Port-Kompatibilität, Schutzgrenzen und effektiven Rechte aller Klassen vorgesehen.
+
+Physisches Löschen, Passwortvergabe, Host-Enrolment und Keytab-Ausgabe gehören nicht zum Umfang.
 
 ## Was macht es vertrauenswürdig?
 
-<!--
-Gates: welche Sensors laufen — nur existierende nennen; halluzinierte
-Gates sind die häufigste Form von Harness-Lüge, Baseline-Regelwerk
-`modul-13-quality-gates.md`.
--->
-
-Verträge mit LH-, SPEC- und ARC-Kennungen; geplante Port-Contract-Tests, HTTP-Testdoubles und reale FreeIPA-Tests.
-MIT-Lizenz für den eigenständigen Adapter vorgesehen. Harness-Gates und Repository-Struktur sind noch zu prüfen.
+- **Prozess:** [AGENTS.md](AGENTS.md) (Hard Rules), [Harness](harness/README.md) (Source Precedence, Gates).
+- **Verträge:** [Lastenheft](spec/lastenheft.md) (`LH-*`-IDs mit Akzeptanzkriterien), [Spezifikation](spec/specification.md) und [Architektur](spec/architecture.md).
+- **Gates:** `make gates` bindet `environment-check`, `baseline-verify` und `docs-check-host` ein. Adapterspezifische Code- und Test-Gates stehen noch aus.
+- **Auditierbarkeit:** Entscheidungen sind in [docs/plan/adr/](docs/plan/adr/) vorgesehen, Planung in [docs/plan/planning/](docs/plan/planning/). Die ADR-Ablage ist noch leer; die [Roadmap](docs/plan/planning/in-progress/roadmap.md) dient als Einstieg in die weitere Planung.
+- **Testbarkeit:** Port-Contract-Tests, HTTP-Testdoubles und Integrationstests gegen eine reale FreeIPA-Instanz sind geplant.
+- **Lizenz:** Das Repository steht unter der [MIT-Lizenz](LICENSE). FreeIPA bleibt ein separat betreibbares System.
+- **Schnittstelle:** Die native JSON-RPC-API ist als Schnittstelle vorgesehen; direkte LDAP-Schreibzugriffe sind ausgeschlossen.
 
 API-Referenz: <https://freeipa.readthedocs.io/en/latest/api/commands.html>.
